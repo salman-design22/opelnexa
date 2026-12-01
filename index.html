@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>OpelNexa - Everyday Knowledge & Guides</title>
+<meta name="description" content="Explore practical guides, online shopping safety tips, digital privacy advice and useful information for smarter everyday decisions with OpelNexa.">
+<meta name="keywords" content="OpelNexa, online shopping safety, shopping tips, digital safety, consumer guides, online privacy">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#173b65">
+
+<style>
+:root {
+    --primary:#173b65;
+    --secondary:#2871ae;
+    --text:#263445;
+    --muted:#657386;
+    --bg:#f5f7fa;
+    --white:#fff;
+    --border:#e5eaf0;
+}
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+html {scroll-behavior:smooth}
+body {
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+}
+a {text-decoration:none;color:inherit}
+header {
+    background:white;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+.navbar {
+    max-width:1150px;
+    margin:auto;
+    padding:15px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo {
+    font-size:25px;
+    font-weight:800;
+    color:var(--primary);
+    letter-spacing:-1px;
+}
+.logo span {color:var(--secondary)}
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:23px;
+}
+.nav-links a {
+    font-size:14px;
+    font-weight:600;
+    color:#46566a;
+}
+.nav-links a:hover {color:var(--secondary)}
+.menu-btn {
+    display:none;
+    border:0;
+    background:none;
+    font-size:25px;
+    cursor:pointer;
+    color:var(--primary);
+}
+.hero {
+    background:linear-gradient(125deg,#173b65,#28659e);
+    color:white;
+    padding:90px 20px;
+    text-align:center;
+}
+.hero h1 {
+    font-size:43px;
+    line-height:1.2;
+    margin-bottom:18px;
+}
+.hero p {
+    max-width:720px;
+    margin:auto;
+    color:#e5edf7;
+    font-size:17px;
+}
+.hero-btn {
+    display:inline-block;
+    margin-top:28px;
+    padding:13px 27px;
+    background:white;
+    color:var(--primary);
+    border-radius:6px;
+    font-weight:bold;
+}
+.container {
+    max-width:1100px;
+    margin:45px auto;
+    padding:0 22px;
+}
+.section-heading {margin-bottom:25px}
+.section-heading h2 {
+    font-size:29px;
+    color:var(--primary);
+}
+.section-heading p {color:var(--muted)}
+.cards {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+.card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    transition:.2s;
+}
+.card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 8px 25px #173b6515;
+}
+.card-content {padding:24px}
+.tag {
+    display:inline-block;
+    background:#eaf2fa;
+    color:var(--secondary);
+    padding:4px 10px;
+    font-size:12px;
+    font-weight:bold;
+    border-radius:4px;
+    margin-bottom:12px;
+}
+.card h3 {
+    font-size:19px;
+    line-height:1.4;
+    margin-bottom:10px;
+    color:var(--primary);
+}
+.card p {
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:16px;
+}
+.read-more {
+    color:var(--secondary);
+    font-weight:bold;
+    font-size:14px;
+}
+.page {display:none;min-height:65vh}
+.page.active {display:block}
+.page-header {
+    background:#eaf1f8;
+    padding:55px 20px;
+    text-align:center;
+}
+.page-header h1 {
+    font-size:34px;
+    color:var(--primary);
+}
+.page-header p {
+    color:var(--muted);
+    margin-top:8px;
+}
+.content-box {
+    max-width:900px;
+    margin:35px auto 65px;
+    padding:38px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:10px;
+}
+.content-box h2 {
+    color:var(--primary);
+    font-size:23px;
+    margin:27px 0 10px;
+}
+.content-box h2:first-child {margin-top:0}
+.content-box h3 {
+    color:var(--primary);
+    margin:20px 0 8px;
+}
+.content-box p {
+    color:#536173;
+    margin-bottom:15px;
+}
+.content-box ul {
+    padding-left:23px;
+    color:#536173;
+    margin-bottom:17px;
+}
+.content-box li {margin-bottom:8px}
+.article-meta {
+    color:#8290a0;
+    font-size:13px;
+    margin:8px 0 22px;
+}
+.notice {
+    background:#edf5fc;
+    border-left:4px solid var(--secondary);
+    padding:17px;
+    margin:22px 0;
+    color:#40546b;
+}
+form {margin-top:20px}
+.form-group {margin-bottom:17px}
+.form-group label {
+    display:block;
+    font-weight:bold;
+    margin-bottom:6px;
+    color:var(--primary);
+}
+.form-group input,
+.form-group textarea {
+    width:100%;
+    padding:13px;
+    border:1px solid #d7e0e9;
+    border-radius:6px;
+    font:inherit;
+}
+.form-group textarea {
+    min-height:140px;
+    resize:vertical;
+}
+.submit-btn {
+    background:var(--primary);
+    color:white;
+    padding:13px 25px;
+    border:0;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+}
+footer {
+    background:#102c4b;
+    color:white;
+    padding:45px 22px 20px;
+}
+.footer-inner {
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:35px;
+}
+footer h3 {margin-bottom:13px}
+footer p {
+    color:#c5d1df;
+    font-size:14px;
+}
+footer a {
+    display:block;
+    color:#c5d1df;
+    font-size:14px;
+    margin-bottom:8px;
+}
+footer a:hover {color:white}
+.copyright {
+    border-top:1px solid #ffffff25;
+    margin-top:35px;
+    padding-top:18px;
+    text-align:center;
+    font-size:13px;
+    color:#c5d1df;
+}
+@media(max-width:800px) {
+    .nav-links {
+        display:none;
+        position:absolute;
+        top:65px;
+        left:0;
+        width:100%;
+        background:white;
+        padding:20px;
+        flex-direction:column;
+        align-items:flex-start;
+        border-bottom:1px solid var(--border);
+    }
+    .nav-links.open {display:flex}
+    .menu-btn {display:block}
+    .cards {grid-template-columns:repeat(2,1fr)}
+    .footer-inner {grid-template-columns:1fr 1fr}
+}
+@media(max-width:550px) {
+    .hero {padding:65px 18px}
+    .hero h1 {font-size:31px}
+    .cards {grid-template-columns:1fr}
+    .content-box {
+        padding:23px;
+        margin:20px 12px 40px;
+    }
+    .page-header h1 {font-size:28px}
+    .footer-inner {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+    <a href="#home" class="logo">OpelNexa<span>.</span></a>
+
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+</header>
+
+<!-- HOME PAGE -->
+<section class="page active" id="home">
+
+<div class="hero">
+    <h1>Smart Insights for Everyday Living</h1>
+    <p>
+        Welcome to OpelNexa. Explore practical guides,
+        useful information and helpful tips designed to
+        make everyday decisions easier and smarter.
+    </p>
+    <a href="#blog" class="hero-btn">Explore Our Articles</a>
+</div>
+
+<main class="container">
+
+    <div class="section-heading">
+        <h2>Welcome to OpelNexa</h2>
+        <p>Knowledge, information and practical everyday guides.</p>
+    </div>
+
+    <div class="content-box">
+        <p>
+            OpelNexa is an independent informational platform
+            focused on sharing useful articles, educational
+            resources and practical advice for everyday life.
+        </p>
+        <p>
+            From online shopping and digital safety to consumer
+            awareness and helpful buying guides, our aim is to
+            present information in a clear and easy-to-understand way.
+        </p>
+    </div>
+
+    <div class="section-heading">
+        <h2>Explore Our Latest Guides</h2>
+        <p>Discover useful information from OpelNexa.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-content">
+                <span class="tag">Online Safety</span>
+                <h3>How to Shop Online Safely</h3>
+                <p>
+                    Learn how to identify trusted stores,
+                    protect payment details and avoid common scams.
+                </p>
+                <a href="#shopping-safety" class="read-more">Read Article →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <span class="tag">Digital Security</span>
+                <h3>Protect Your Personal Information Online</h3>
+                <p>
+                    Understand basic online privacy practices
+                    and ways to protect your information.
+                </p>
+                <a href="#privacy-tips" class="read-more">Read Article →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <span class="tag">Smart Shopping</span>
+                <h3>Things to Check Before Buying Online</h3>
+                <p>
+                    Explore important checks that can help
+                    you make better purchasing decisions.
+                </p>
+                <a href="#buying-guide" class="read-more">Read Article →</a>
+            </div>
+        </div>
+
+    </div>
+</main>
+</section>
+
+<!-- ABOUT US -->
+<section class="page" id="about">
+<div class="page-header">
+    <h1>About Us</h1>
+    <p>Learn more about OpelNexa.</p>
+</div>
+
+<div class="content-box">
+
+    <h2>Who We Are</h2>
+    <p>
+        OpelNexa is an independent informational website
+        created to make everyday knowledge accessible and
+        easy to understand. We publish educational articles,
+        helpful guides and practical information on topics
+        relevant to modern consumers.
+    </p>
+
+    <h2>Our Mission</h2>
+    <p>
+        Our mission is to provide clear, useful and accessible
+        information that helps readers make informed decisions.
+        We believe that reliable information should be presented
+        in a simple and understandable way.
+    </p>
+
+    <h2>What We Cover</h2>
+    <ul>
+        <li>Online shopping and consumer awareness.</li>
+        <li>Digital safety and online privacy.</li>
+        <li>Practical shopping tips and buying guides.</li>
+        <li>Everyday informational resources.</li>
+    </ul>
+
+    <h2>Our Editorial Approach</h2>
+    <p>
+        We aim to create original, reader-friendly and informative
+        content. We encourage readers to verify important details
+        through official sources before making significant decisions.
+    </p>
+
+    <h2>Our Commitment</h2>
+    <p>
+        OpelNexa aims to make useful information accessible
+        to readers through clear language, organised content
+        and practical educational resources.
+    </p>
+
+</div>
+</section>
+
+<!-- BLOG -->
+<section class="page" id="blog">
+<div class="page-header">
+    <h1>Our Blog</h1>
+    <p>Explore articles, guides and everyday tips.</p>
+</div>
+
+<main class="container">
+<div class="cards">
+
+    <div class="card">
+        <div class="card-content">
+            <span class="tag">Online Safety</span>
+            <h3>How to Shop Online Safely</h3>
+            <p>A beginner-friendly guide to safer online shopping.</p>
+            <a href="#shopping-safety" class="read-more">Read More →</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-content">
+            <span class="tag">Privacy</span>
+            <h3>Protecting Your Personal Information</h3>
+            <p>Practical ways to improve your digital privacy.</p>
+            <a href="#privacy-tips" class="read-more">Read More →</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-content">
+            <span class="tag">Buying Guide</span>
+            <h3>Things to Check Before Buying Online</h3>
+            <p>Important things to consider before ordering.</p>
+            <a href="#buying-guide" class="read-more">Read More →</a>
+        </div>
+    </div>
+
+</div>
+</main>
+</section>
+
+<!-- SHOPPING SAFETY ARTICLE -->
+<section class="page" id="shopping-safety">
+<div class="page-header">
+    <h1>How to Shop Online Safely</h1>
+    <p>A practical guide to safer and smarter shopping.</p>
+</div>
+
+<article class="content-box">
+<div class="article-meta">Category: Online Safety | OpelNexa Guide</div>
+
+<p>
+Online shopping has become a convenient way to purchase
+clothing, electronics, groceries and many other products.
+It allows consumers to compare options and shop from home.
+However, understanding online safety is essential before
+making purchases.
+</p>
+
+<h2>1. Choose Trusted Shopping Websites</h2>
+<p>
+Purchase products through established shopping platforms
+and verify the website address before entering personal
+information. Look for clear business details, customer
+support information and transparent policies.
+</p>
+
+<h2>2. Check Product Information</h2>
+<p>
+Read product descriptions carefully. Check specifications,
+sizes, photographs, seller details and customer reviews
+before placing an order.
+</p>
+
+<h2>3. Compare Prices</h2>
+<p>
+Compare prices between different platforms. Be cautious
+when an unfamiliar website offers prices that appear
+unusually low compared with other sellers.
+</p>
+
+<h2>4. Use Secure Payment Methods</h2>
+<ul>
+<li>Use recognised payment methods.</li>
+<li>Check the payment amount before confirming.</li>
+<li>Never share your OTP, UPI PIN or banking password.</li>
+<li>Avoid suspicious payment links.</li>
+<li>Save payment confirmations and receipts.</li>
+</ul>
+
+<h2>5. Understand Return and Refund Policies</h2>
+<p>
+Review cancellation, replacement, refund and return
+conditions before ordering. Check the applicable time
+limits and any additional charges.
+</p>
+
+<h2>6. Protect Your Personal Information</h2>
+<p>
+Use strong passwords and avoid sharing unnecessary
+personal details. Keep your devices and browsers updated.
+Enable additional account security where available.
+</p>
+
+<h2>7. Recognise Shopping Scams</h2>
+<p>
+Be careful with unexpected discount offers, fake shopping
+websites, suspicious messages and requests for urgent
+payments. Verify offers through official sources.
+</p>
+
+<h2>8. Track Your Orders</h2>
+<p>
+Save your order number and receipt. Check delivery updates
+through the official shopping platform and contact the
+seller through verified support channels if a problem occurs.
+</p>
+
+<div class="notice">
+Remember: A secure website connection does not automatically
+mean that the seller or website is trustworthy. Always
+verify the website and seller independently.
+</div>
+
+<h2>Conclusion</h2>
+<p>
+Online shopping can be convenient when approached carefully.
+Checking sellers, understanding product information,
+protecting payment details and reviewing store policies
+can help reduce common shopping risks.
+</p>
+
+</article>
+</section>
+
+<!-- PRIVACY TIPS ARTICLE -->
+<section class="page" id="privacy-tips">
+<div class="page-header">
+    <h1>Protect Your Personal Information Online</h1>
+    <p>Simple practices for better digital privacy.</p>
+</div>
+
+<article class="content-box">
+
+<h2>Why Online Privacy Matters</h2>
+<p>
+Personal information is shared across many digital services.
+Taking basic precautions can help reduce the risk of
+unauthorised access and misuse.
+</p>
+
+<h2>Use Strong Passwords</h2>
+<p>
+Create unique passwords for different accounts.
+A password manager can help you manage them securely.
+</p>
+
+<h2>Enable Two-Factor Authentication</h2>
+<p>
+Where available, enable two-factor authentication to add
+another layer of account protection.
+</p>
+
+<h2>Be Careful With Links</h2>
+<p>
+Avoid opening unexpected links or attachments.
+Verify the sender before providing sensitive information.
+</p>
+
+<h2>Review App Permissions</h2>
+<p>
+Regularly review the permissions granted to applications
+and disable access that is not necessary.
+</p>
+
+</article>
+</section>
+
+<!-- BUYING GUIDE -->
+<section class="page" id="buying-guide">
+<div class="page-header">
+    <h1>Things to Check Before Buying Online</h1>
+    <p>Make informed purchasing decisions.</p>
+</div>
+
+<article class="content-box">
+
+<h2>Research the Product</h2>
+<p>
+Understand the features, specifications and intended use
+of the product before purchasing it.
+</p>
+
+<h2>Check the Seller</h2>
+<p>
+Review seller information, ratings and customer feedback.
+Look for consistent and credible reviews.
+</p>
+
+<h2>Understand the Total Cost</h2>
+<p>
+Check delivery fees, taxes and other charges before
+completing your order.
+</p>
+
+<h2>Review Delivery Information</h2>
+<p>
+Check estimated delivery dates, shipping conditions
+and available tracking options.
+</p>
+
+<h2>Read the Store Policies</h2>
+<p>
+Understand return, refund, cancellation and warranty
+conditions before purchasing.
+</p>
+
+</article>
+</section>
+
+<!-- CONTACT US -->
+<section class="page" id="contact">
+<div class="page-header">
+    <h1>Contact Us</h1>
+    <p>We welcome your questions, suggestions and feedback.</p>
+</div>
+
+<div class="content-box">
+
+<h2>Get in Touch</h2>
+<p>
+If you have questions about OpelNexa or our published
+content, you can contact us through our official email.
+</p>
+
+<div class="notice">
+<strong>Email:</strong> hello@opelnexa.com
+<br>
+Replace this example address with your actual email address.
+</div>
+
+<h2>Send Us a Message</h2>
+
+<form id="contactForm">
+
+<div class="form-group">
+<label for="name">Your Name</label>
+<input id="name" type="text" placeholder="Enter your name" required>
+</div>
+
+<div class="form-group">
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="Enter your email" required>
+</div>
+
+<div class="form-group">
+<label for="subject">Subject</label>
+<input id="subject" type="text" placeholder="Enter subject" required>
+</div>
+
+<div class="form-group">
+<label for="message">Your Message</label>
+<textarea id="message" placeholder="Write your message..." required></textarea>
+</div>
+
+<button class="submit-btn" type="submit">Send Message</button>
+</form>
+
+<p style="font-size:13px;margin-top:15px">
+The contact form is a demonstration and requires an
+email or form-service integration before publishing.
+</p>
+
+</div>
+</section>
+
+<!-- PRIVACY POLICY -->
+<section class="page" id="privacy">
+<div class="page-header">
+    <h1>Privacy Policy</h1>
+    <p>Information about privacy and data handling.</p>
+</div>
+
+<article class="content-box">
+
+<p><strong>Last Updated:</strong> December 1, 2026</p>
+
+<h2>1. Introduction</h2>
+<p>
+Welcome to OpelNexa. We respect visitor privacy and aim
+to handle personal information responsibly. This policy
+explains how information may be collected, used and
+protected when you visit our website.
+</p>
+
+<h2>2. Information We May Collect</h2>
+<p>
+Depending on the features you use, information may include
+your name, email address and message when you contact us.
+Technical information such as browser type, device information
+and website usage data may also be processed by hosting
+providers or enabled services.
+</p>
+
+<h2>3. How Information May Be Used</h2>
+<ul>
+<li>To respond to enquiries and messages.</li>
+<li>To maintain and improve website functionality.</li>
+<li>To understand general website usage.</li>
+<li>To protect the website against misuse and security threats.</li>
+</ul>
+
+<h2>4. Cookies and Third-Party Services</h2>
+<p>
+Our website may use cookies or similar technologies if
+analytics, advertising or other third-party services are
+enabled. Such services may process information according
+to their own privacy policies.
+</p>
+
+<h2>5. Information Sharing</h2>
+<p>
+Information may be shared with service providers when
+necessary to operate the website, comply with applicable
+legal obligations or protect legitimate interests.
+Actual practices depend on the services configured.
+</p>
+
+<h2>6. Data Security</h2>
+<p>
+Reasonable measures should be used to protect information.
+However, no method of internet transmission or electronic
+storage can be guaranteed to be completely secure.
+</p>
+
+<h2>7. Your Choices</h2>
+<p>
+You may contact us to ask about personal information
+submitted through our website or request appropriate
+action, subject to applicable laws.
+</p>
+
+<h2>8. Policy Updates</h2>
+<p>
+This policy may be updated when website features,
+services or legal requirements change.
+</p>
+
+<h2>9. Contact</h2>
+<p>
+For privacy-related questions, contact:
+hello@opelnexa.com
+</p>
+
+</article>
+</section>
+
+<!-- TERMS AND CONDITIONS -->
+<section class="page" id="terms">
+<div class="page-header">
+    <h1>Terms & Conditions</h1>
+    <p>Terms governing the use of OpelNexa.</p>
+</div>
+
+<article class="content-box">
+
+<h2>1. Acceptance of Terms</h2>
+<p>
+By accessing OpelNexa, you agree to use this website
+in accordance with these terms and applicable laws.
+</p>
+
+<h2>2. Website Content</h2>
+<p>
+Articles and information are provided for general
+educational and informational purposes. We aim for
+accuracy but do not guarantee that every detail is
+complete, current or suitable for every situation.
+</p>
+
+<h2>3. Acceptable Use</h2>
+<p>
+Visitors must not misuse the website, attempt
+unauthorised access, disrupt its operation or use
+its content for unlawful purposes.
+</p>
+
+<h2>4. Intellectual Property</h2>
+<p>
+Unless otherwise stated, original website content,
+branding and design elements are protected by
+applicable intellectual property laws.
+</p>
+
+<h2>5. External Links</h2>
+<p>
+Our website may contain links to external websites.
+We do not control their content, availability or
+privacy practices.
+</p>
+
+<h2>6. Changes to These Terms</h2>
+<p>
+We may update these terms when necessary.
+Continued use of the website after changes are
+published is subject to the updated terms.
+</p>
+
+<h2>7. Contact</h2>
+<p>
+Questions about these terms can be sent to
+hello@opelnexa.com.
+</p>
+
+</article>
+</section>
+
+<!-- DISCLAIMER -->
+<section class="page" id="disclaimer">
+<div class="page-header">
+    <h1>Disclaimer</h1>
+    <p>Important information about our website content.</p>
+</div>
+
+<article class="content-box">
+
+<h2>General Information</h2>
+<p>
+All information published on OpelNexa is intended for
+general informational and educational purposes only.
+It should not be considered professional, legal,
+financial or technical advice.
+</p>
+
+<h2>Accuracy of Information</h2>
+<p>
+We make reasonable efforts to provide useful information.
+However, we do not guarantee that all content is
+complete, accurate or up to date.
+</p>
+
+<h2>External Websites</h2>
+<p>
+References and links to third-party websites are provided
+for convenience. We are not responsible for their content,
+products, services or policies.
+</p>
+
+<h2>Personal Decisions</h2>
+<p>
+Readers are responsible for independently verifying
+information and making decisions appropriate to their
+own circumstances.
+</p>
+
+<h2>Contact</h2>
+<p>
+For questions about this disclaimer, contact
+hello@opelnexa.com.
+</p>
+
+</article>
+</section>
+
+<!-- COOKIE POLICY -->
+<section class="page" id="cookies">
+<div class="page-header">
+    <h1>Cookie Policy</h1>
+    <p>Information about cookies and similar technologies.</p>
+</div>
+
+<article class="content-box">
+
+<h2>What Are Cookies?</h2>
+<p>
+Cookies are small text files stored on a visitor's
+device by websites. They may help websites remember
+preferences and understand usage.
+</p>
+
+<h2>How Cookies May Be Used</h2>
+<p>
+Depending on the tools enabled, cookies may be used
+for essential website functionality, analytics,
+performance measurement or advertising.
+</p>
+
+<h2>Third-Party Cookies</h2>
+<p>
+Third-party services integrated into OpelNexa may
+place their own cookies according to their
+respective policies.
+</p>
+
+<h2>Managing Cookies</h2>
+<p>
+Most browsers allow visitors to manage or delete
+cookies through their settings. Disabling certain
+cookies may affect some website features.
+</p>
+
+<h2>Policy Changes</h2>
+<p>
+This policy may be updated when website functionality
+or services change.
+</p>
+
+</article>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+<div class="footer-inner">
+
+    <div>
+        <h3>OpelNexa.</h3>
+        <p>
+            OpelNexa is an independent informational platform
+            sharing practical guides, online safety tips and
+            helpful everyday information.
+        </p>
+        <p style="margin-top:12px">
+            Smart Insights for Everyday Living.
+        </p>
+    </div>
+
+    <div>
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#blog">Our Blog</a>
+        <a href="#contact">Contact Us</a>
+    </div>
+
+    <div>
+        <h3>Legal Information</h3>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms & Conditions</a>
+        <a href="#disclaimer">Disclaimer</a>
+        <a href="#cookies">Cookie Policy</a>
+    </div>
+
+</div>
+
+<div class="copyright">
+    © 2026 OpelNexa. All Rights Reserved.
+</div>
+
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("open");
+}
+
+function showPage() {
+    let page = location.hash.replace("#", "") || "home";
+
+    const pages = document.querySelectorAll(".page");
+    const target = document.getElementById(page);
+
+    pages.forEach(item => item.classList.remove("active"));
+
+    if (target && target.classList.contains("page")) {
+        target.classList.add("active");
+    } else {
+        document.getElementById("home").classList.add("active");
+    }
+
+    document.getElementById("navLinks").classList.remove("open");
+    window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", showPage);
+window.addEventListener("DOMContentLoaded", showPage);
+
+// Contact form demonstration.
+// Configure a real form service before publishing.
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("The contact form is not connected yet. Please configure an email or form service before publishing.");
+});
+</script>
+
+</body>
+</html>
