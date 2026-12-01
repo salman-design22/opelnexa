@@ -1,1040 +1,798 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSIR-CRRI Addendum Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Liberation Sans/Serif equivalents & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tinos:ital,wght@0,700;1,700&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- html2canvas for Ultra-HD 3x PNG Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-<title>OpelNexa - Everyday Knowledge & Guides</title>
-<meta name="description" content="Explore practical guides, online shopping safety tips, digital privacy advice and useful information for smarter everyday decisions with OpelNexa.">
-<meta name="keywords" content="OpelNexa, online shopping safety, shopping tips, digital safety, consumer guides, online privacy">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#173b65">
+  <style>
+    /* Custom Typography & Document Precision Styling */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-<style>
-:root {
-    --primary:#173b65;
-    --secondary:#2871ae;
-    --text:#263445;
-    --muted:#657386;
-    --bg:#f5f7fa;
-    --white:#fff;
-    --border:#e5eaf0;
-}
-* {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-html {scroll-behavior:smooth}
-body {
-    font-family:Arial,Helvetica,sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    line-height:1.75;
-}
-a {text-decoration:none;color:inherit}
-header {
-    background:white;
-    border-bottom:1px solid var(--border);
-    position:sticky;
-    top:0;
-    z-index:100;
-}
-.navbar {
-    max-width:1150px;
-    margin:auto;
-    padding:15px 22px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-.logo {
-    font-size:25px;
-    font-weight:800;
-    color:var(--primary);
-    letter-spacing:-1px;
-}
-.logo span {color:var(--secondary)}
-.nav-links {
-    display:flex;
-    align-items:center;
-    gap:23px;
-}
-.nav-links a {
-    font-size:14px;
-    font-weight:600;
-    color:#46566a;
-}
-.nav-links a:hover {color:var(--secondary)}
-.menu-btn {
-    display:none;
-    border:0;
-    background:none;
-    font-size:25px;
-    cursor:pointer;
-    color:var(--primary);
-}
-.hero {
-    background:linear-gradient(125deg,#173b65,#28659e);
-    color:white;
-    padding:90px 20px;
-    text-align:center;
-}
-.hero h1 {
-    font-size:43px;
-    line-height:1.2;
-    margin-bottom:18px;
-}
-.hero p {
-    max-width:720px;
-    margin:auto;
-    color:#e5edf7;
-    font-size:17px;
-}
-.hero-btn {
-    display:inline-block;
-    margin-top:28px;
-    padding:13px 27px;
-    background:white;
-    color:var(--primary);
-    border-radius:6px;
-    font-weight:bold;
-}
-.container {
-    max-width:1100px;
-    margin:45px auto;
-    padding:0 22px;
-}
-.section-heading {margin-bottom:25px}
-.section-heading h2 {
-    font-size:29px;
-    color:var(--primary);
-}
-.section-heading p {color:var(--muted)}
-.cards {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:22px;
-}
-.card {
-    background:white;
-    border:1px solid var(--border);
-    border-radius:10px;
-    overflow:hidden;
-    transition:.2s;
-}
-.card:hover {
-    transform:translateY(-4px);
-    box-shadow:0 8px 25px #173b6515;
-}
-.card-content {padding:24px}
-.tag {
-    display:inline-block;
-    background:#eaf2fa;
-    color:var(--secondary);
-    padding:4px 10px;
-    font-size:12px;
-    font-weight:bold;
-    border-radius:4px;
-    margin-bottom:12px;
-}
-.card h3 {
-    font-size:19px;
-    line-height:1.4;
-    margin-bottom:10px;
-    color:var(--primary);
-}
-.card p {
-    font-size:14px;
-    color:var(--muted);
-    margin-bottom:16px;
-}
-.read-more {
-    color:var(--secondary);
-    font-weight:bold;
-    font-size:14px;
-}
-.page {display:none;min-height:65vh}
-.page.active {display:block}
-.page-header {
-    background:#eaf1f8;
-    padding:55px 20px;
-    text-align:center;
-}
-.page-header h1 {
-    font-size:34px;
-    color:var(--primary);
-}
-.page-header p {
-    color:var(--muted);
-    margin-top:8px;
-}
-.content-box {
-    max-width:900px;
-    margin:35px auto 65px;
-    padding:38px;
-    background:white;
-    border:1px solid var(--border);
-    border-radius:10px;
-}
-.content-box h2 {
-    color:var(--primary);
-    font-size:23px;
-    margin:27px 0 10px;
-}
-.content-box h2:first-child {margin-top:0}
-.content-box h3 {
-    color:var(--primary);
-    margin:20px 0 8px;
-}
-.content-box p {
-    color:#536173;
-    margin-bottom:15px;
-}
-.content-box ul {
-    padding-left:23px;
-    color:#536173;
-    margin-bottom:17px;
-}
-.content-box li {margin-bottom:8px}
-.article-meta {
-    color:#8290a0;
-    font-size:13px;
-    margin:8px 0 22px;
-}
-.notice {
-    background:#edf5fc;
-    border-left:4px solid var(--secondary);
-    padding:17px;
-    margin:22px 0;
-    color:#40546b;
-}
-form {margin-top:20px}
-.form-group {margin-bottom:17px}
-.form-group label {
-    display:block;
-    font-weight:bold;
-    margin-bottom:6px;
-    color:var(--primary);
-}
-.form-group input,
-.form-group textarea {
-    width:100%;
-    padding:13px;
-    border:1px solid #d7e0e9;
-    border-radius:6px;
-    font:inherit;
-}
-.form-group textarea {
-    min-height:140px;
-    resize:vertical;
-}
-.submit-btn {
-    background:var(--primary);
-    color:white;
-    padding:13px 25px;
-    border:0;
-    border-radius:6px;
-    font-weight:bold;
-    cursor:pointer;
-}
-footer {
-    background:#102c4b;
-    color:white;
-    padding:45px 22px 20px;
-}
-.footer-inner {
-    max-width:1100px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:2fr 1fr 1fr;
-    gap:35px;
-}
-footer h3 {margin-bottom:13px}
-footer p {
-    color:#c5d1df;
-    font-size:14px;
-}
-footer a {
-    display:block;
-    color:#c5d1df;
-    font-size:14px;
-    margin-bottom:8px;
-}
-footer a:hover {color:white}
-.copyright {
-    border-top:1px solid #ffffff25;
-    margin-top:35px;
-    padding-top:18px;
-    text-align:center;
-    font-size:13px;
-    color:#c5d1df;
-}
-@media(max-width:800px) {
-    .nav-links {
-        display:none;
-        position:absolute;
-        top:65px;
-        left:0;
-        width:100%;
-        background:white;
-        padding:20px;
-        flex-direction:column;
-        align-items:flex-start;
-        border-bottom:1px solid var(--border);
+    .font-hindi {
+      font-family: 'Noto Sans Devanagari', Mangal, sans-serif;
     }
-    .nav-links.open {display:flex}
-    .menu-btn {display:block}
-    .cards {grid-template-columns:repeat(2,1fr)}
-    .footer-inner {grid-template-columns:1fr 1fr}
-}
-@media(max-width:550px) {
-    .hero {padding:65px 18px}
-    .hero h1 {font-size:31px}
-    .cards {grid-template-columns:1fr}
-    .content-box {
-        padding:23px;
-        margin:20px 12px 40px;
+
+    .font-doc-serif {
+      font-family: 'Times New Roman', 'Tinos', 'Liberation Serif', Georgia, serif;
     }
-    .page-header h1 {font-size:28px}
-    .footer-inner {grid-template-columns:1fr}
-}
-</style>
+
+    .font-doc-sans {
+      font-family: Arial, 'Arimo', 'Liberation Sans', Helvetica, sans-serif;
+    }
+
+    /* Exact A4 Sheet Dimensions (210mm x 297mm -> 794px x 1123px at 96 DPI) */
+    .a4-sheet {
+      width: 794px;
+      height: 1123px;
+      background-color: #ffffff;
+      box-sizing: border-box;
+      position: relative;
+      padding: 24px 28px;
+      color: #1a1a1a;
+      font-family: Arial, 'Arimo', 'Liberation Sans', Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Double Outer Border Frame matching official CSIR-CRRI certificate (thin outer, 3px gap, thick inner) */
+    .outer-double-border {
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid #1a1a1a;
+      padding: 3px;
+      box-sizing: border-box;
+    }
+
+    .inner-double-border {
+      width: 100%;
+      height: 100%;
+      border: 2.5px solid #1a1a1a;
+      padding: 18px 36px 26px 36px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Custom Scrollbar for smooth UI */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Print Styles: Hides Editor UI and Prints Exact Crisp A4 Page */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .preview-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+      }
+      .scale-container {
+        transform: none !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
 </head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-<body>
-
-<header>
-<nav class="navbar">
-    <a href="#home" class="logo">OpelNexa<span>.</span></a>
-
-    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
-
-    <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About Us</a>
-        <a href="#blog">Blog</a>
-        <a href="#contact">Contact</a>
-    </div>
-</nav>
-</header>
-
-<!-- HOME PAGE -->
-<section class="page active" id="home">
-
-<div class="hero">
-    <h1>Smart Insights for Everyday Living</h1>
-    <p>
-        Welcome to OpelNexa. Explore practical guides,
-        useful information and helpful tips designed to
-        make everyday decisions easier and smarter.
-    </p>
-    <a href="#blog" class="hero-btn">Explore Our Articles</a>
-</div>
-
-<main class="container">
-
-    <div class="section-heading">
-        <h2>Welcome to OpelNexa</h2>
-        <p>Knowledge, information and practical everyday guides.</p>
+  <!-- Top Navigation Bar -->
+  <header class="no-print bg-slate-900 text-white px-4 sm:px-6 py-3.5 shadow-md flex flex-wrap items-center justify-between gap-3 z-20 sticky top-0">
+    <div class="flex items-center gap-3">
+      <!-- Mini Brand Emblem -->
+      <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center shadow-inner">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">CSIR-CRRI Addendum Generator</h1>
+        <p class="text-xs text-slate-400">HSRP Certificate of Approval — Live HD Editor</p>
+      </div>
     </div>
 
-    <div class="content-box">
-        <p>
-            OpelNexa is an independent informational platform
-            focused on sharing useful articles, educational
-            resources and practical advice for everyday life.
-        </p>
-        <p>
-            From online shopping and digital safety to consumer
-            awareness and helpful buying guides, our aim is to
-            present information in a clear and easy-to-understand way.
-        </p>
+    <!-- Header Quick Actions -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button onclick="resetDefaults()" class="px-3 py-2 text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition flex items-center gap-1.5 cursor-pointer" title="Reset all fields to original document values">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span class="hidden sm:inline">Reset Default</span>
+      </button>
+
+      <button onclick="window.print()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded-lg shadow transition flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        <span>Print / PDF</span>
+      </button>
+
+      <button id="downloadPngBtn" onclick="downloadHDImage()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg shadow transition flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span>Download HD PNG</span>
+      </button>
     </div>
+  </header>
 
-    <div class="section-heading">
-        <h2>Explore Our Latest Guides</h2>
-        <p>Discover useful information from OpelNexa.</p>
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toastBanner" class="no-print fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+      <span id="toastIcon" class="text-emerald-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </span>
+      <span id="toastMessage">Document exported in Ultra-HD!</span>
     </div>
+  </div>
 
-    <div class="cards">
+  <!-- Main Split-Screen Workspace -->
+  <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+    
+    <!-- LEFT PANEL: Form Controls & Customizers -->
+    <aside class="no-print w-full lg:w-[410px] xl:w-[440px] bg-white border-b lg:border-b-0 lg:border-r border-slate-200 lg:h-[calc(100vh-64px)] overflow-y-auto p-5 space-y-6 shrink-0 shadow-sm z-10">
+      
+      <!-- Section 1: Company & Official Notifications -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Manufacturer & Gazette Details</h2>
+          <span class="text-[11px] bg-blue-50 text-blue-700 font-medium px-2 py-0.5 rounded-full">Live Sync</span>
+        </div>
 
-        <div class="card">
-            <div class="card-content">
-                <span class="tag">Online Safety</span>
-                <h3>How to Shop Online Safely</h3>
-                <p>
-                    Learn how to identify trusted stores,
-                    protect payment details and avoid common scams.
-                </p>
-                <a href="#shopping-safety" class="read-more">Read Article →</a>
+        <div>
+          <label for="inputCompany" class="block text-xs font-semibold text-slate-700 mb-1">Company Name &amp; Address</label>
+          <input type="text" id="inputCompany" value="M/S Shimnit Utsch India Private Limited, Mumbai" 
+            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputNotif1" class="block text-xs font-semibold text-slate-700 mb-1">Gazette Notification 1</label>
+            <input type="text" id="inputNotif1" value="S.O.6052(E) dated 06.12.2018" 
+              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+          </div>
+
+          <div>
+            <label for="inputNotif2" class="block text-xs font-semibold text-slate-700 mb-1">Gazette Notification 2</label>
+            <input type="text" id="inputNotif2" value="S.O.1018 dated 25.02.2019" 
+              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputLetterRef" class="block text-xs font-semibold text-slate-700 mb-1">Request Letter Ref No.</label>
+            <input type="text" id="inputLetterRef" value="SUIPL/CRRI/25.02.2019" 
+              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+          </div>
+
+          <div>
+            <label for="inputLetterDate" class="block text-xs font-semibold text-slate-700 mb-1">Request Letter Date</label>
+            <input type="text" id="inputLetterDate" value="25.02.2019" 
+              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Certificate Dates -->
+      <div class="space-y-4">
+        <div class="border-b border-slate-100 pb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Approval & Issue Dates</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputOrigDate" class="block text-xs font-semibold text-slate-700 mb-1">Original Certificate Date</label>
+            <input type="text" id="inputOrigDate" value="21st May, 2002" 
+              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+            <p class="text-[11px] text-slate-400 mt-1">Auto-formats superscript (st/nd/rd/th)</p>
+          </div>
+
+          <div>
+            <label for="inputIssueDate" class="block text-xs font-semibold text-slate-700 mb-1">Addendum Issue Date</label>
+            <input type="text" id="inputIssueDate" value="27th day of March, 2019" 
+              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Signatory 1 (Left) -->
+      <div class="space-y-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-blue-800">3. Left Signatory (HOD)</h2>
+          <button type="button" onclick="clearCustomSig(1)" id="resetSig1Btn" class="hidden text-[11px] text-rose-600 hover:underline font-medium cursor-pointer">Use Default SVG</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="inputSig1Name" class="block text-[11px] font-semibold text-slate-600 mb-1">Official Name</label>
+            <input type="text" id="inputSig1Name" value="Subhash Chand" 
+              class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="inputSig1Desig" class="block text-[11px] font-semibold text-slate-600 mb-1">Designation</label>
+            <input type="text" id="inputSig1Desig" value="HOD (TES)" 
+              class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 items-end">
+          <div>
+            <label for="inputSig1Date" class="block text-[11px] font-semibold text-slate-600 mb-1">Signature Date</label>
+            <input type="text" id="inputSig1Date" value="27/03/2019" 
+              class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Custom Signature</label>
+            <label class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-white border border-slate-300 hover:border-blue-500 text-slate-700 rounded-lg cursor-pointer transition">
+              <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span>Upload PNG</span>
+              <input type="file" id="uploadSig1" accept="image/*" class="hidden" onchange="handleSigUpload(event, 1)" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Signatory 2 (Right) -->
+      <div class="space-y-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-teal-800">4. Right Signatory (Director)</h2>
+          <button type="button" onclick="clearCustomSig(2)" id="resetSig2Btn" class="hidden text-[11px] text-rose-600 hover:underline font-medium cursor-pointer">Use Default SVG</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="inputSig2Name" class="block text-[11px] font-semibold text-slate-600 mb-1">Official Name</label>
+            <input type="text" id="inputSig2Name" value="Prof. Satish Chandra" 
+              class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="inputSig2Desig" class="block text-[11px] font-semibold text-slate-600 mb-1">Designation</label>
+            <input type="text" id="inputSig2Desig" value="Director" 
+              class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 items-end">
+          <div>
+            <label for="inputSig2Date" class="block text-[11px] font-semibold text-slate-600 mb-1">Signature Date</label>
+            <input type="text" id="inputSig2Date" value="27/03/19" 
+              class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Custom Signature</label>
+            <label class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-white border border-slate-300 hover:border-teal-500 text-slate-700 rounded-lg cursor-pointer transition">
+              <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span>Upload PNG</span>
+              <input type="file" id="uploadSig2" accept="image/*" class="hidden" onchange="handleSigUpload(event, 2)" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Bottom Action Strip -->
+      <div class="pt-2 flex flex-col gap-2 lg:hidden">
+        <button onclick="downloadHDImage()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl shadow flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Download High-Res PNG (3x HD)
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: Live A4 Document Preview Workspace -->
+    <section class="preview-wrapper flex-1 bg-slate-200/80 lg:h-[calc(100vh-64px)] overflow-auto flex flex-col items-center relative p-4 sm:p-8">
+      
+      <!-- Floating Zoom Control Toolbar -->
+      <div class="no-print sticky top-0 z-10 mb-5 bg-white/95 backdrop-blur-md border border-slate-300/80 shadow-md rounded-full px-4 py-1.5 flex items-center gap-3 text-xs font-medium text-slate-700">
+        <span class="text-slate-400 hidden sm:inline">A4 Preview (210 × 297 mm)</span>
+        <div class="h-3.5 w-[1px] bg-slate-300 hidden sm:block"></div>
+        <button onclick="changeZoom(-0.1)" class="p-1 hover:bg-slate-100 rounded-full text-slate-700 cursor-pointer" title="Zoom Out">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4"/></svg>
+        </button>
+        <span id="zoomLabel" class="min-w-[44px] text-center font-bold text-slate-800">100%</span>
+        <button onclick="changeZoom(0.1)" class="p-1 hover:bg-slate-100 rounded-full text-slate-700 cursor-pointer" title="Zoom In">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <button onclick="fitToScreen()" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-700 font-semibold transition cursor-pointer">
+          Fit Width
+        </button>
+      </div>
+
+      <!-- Scaling Wrapper for Responsive Viewing -->
+      <div id="scaleOuter" class="flex justify-center items-start w-full">
+        <div id="scaleContainer" class="scale-container origin-top transition-transform duration-150 shadow-2xl">
+          
+          <!-- =================================================================== -->
+          <!-- EXACT A4 OFFICIAL CSIR-CRRI ADDENDUM DOCUMENT SHEET                 -->
+          <!-- =================================================================== -->
+          <div id="documentSheet" class="a4-sheet">
+            <div class="outer-double-border">
+              <div class="inner-double-border">
+                
+                <!-- TOP SECTION: Official Header + Centered Title + Body -->
+                <div>
+                  <!-- Official 3-Column Header -->
+                  <div class="flex items-start justify-between gap-2 pt-1">
+                    
+                    <!-- Left Logo: CSIR-CRRI Gear Emblem + Red CSIR + Stylized Black CRRI -->
+                    <div class="w-[155px] shrink-0 flex items-center gap-1.5 pt-2">
+                      <!-- Crisp Vector Blue Gear & Torch Emblem -->
+                      <svg class="w-[52px] h-[52px] shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Outer Gear Teeth -->
+                        <g fill="#1d5ba6">
+                          <circle cx="50" cy="50" r="36" stroke="#1d5ba6" stroke-width="6" stroke-dasharray="6.5 4.8"/>
+                          <circle cx="50" cy="50" r="31" fill="#ffffff"/>
+                          <circle cx="50" cy="50" r="28" fill="#1d5ba6"/>
+                          <circle cx="50" cy="50" r="18" fill="#ffffff"/>
+                        </g>
+                        <!-- Inner Yellow Flame / Ashoka Style Core -->
+                        <circle cx="50" cy="50" r="15" fill="#facc15"/>
+                        <path d="M50 37 L53 47 L63 50 L53 53 L50 63 L47 53 L37 50 L47 47 Z" fill="#1d5ba6"/>
+                        <circle cx="50" cy="50" r="4" fill="#ffffff"/>
+                      </svg>
+                      <!-- CSIR & Stylized CRRI Text Mark -->
+                      <div class="flex flex-col leading-none">
+                        <span class="text-[#c82333] font-extrabold text-[21px] tracking-tight" style="font-family: 'Arial Black', Arial, sans-serif;">CSIR</span>
+                        <!-- Stylized Geometric CRRI SVG matching original -->
+                        <svg class="w-[82px] h-[20px] mt-0.5" viewBox="0 0 110 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <!-- C -->
+                          <path d="M22 4 H6 C3.8 4 2 5.8 2 8 V18 C2 20.2 3.8 22 6 22 H22 V17 H8 V9 H22 V4 Z" fill="#1f1f1f"/>
+                          <!-- R -->
+                          <path d="M28 4 H46 C48.5 4 50 5.5 50 8 V11.5 C50 13.5 48.8 14.8 47 15.2 L51 22 H44.5 L41 15.5 H34 V22 H28 V4 Z M34 8.5 V11.5 H44 V8.5 H34 Z" fill="#1f1f1f"/>
+                          <!-- R -->
+                          <path d="M56 4 H74 C76.5 4 78 5.5 78 8 V11.5 C78 13.5 76.8 14.8 75 15.2 L79 22 H72.5 L69 15.5 H62 V22 H56 V4 Z M62 8.5 V11.5 H72 V8.5 H62 Z" fill="#1f1f1f"/>
+                          <!-- I -->
+                          <rect x="84" y="4" width="6.5" height="18" fill="#1f1f1f"/>
+                        </svg>
+                      </div>
+                    </div>
+
+                    <!-- Center Institutional Titles (Hindi + English - Exact 1:1 Colors & Sizes) -->
+                    <div class="flex-1 text-center leading-snug px-1 font-doc-sans">
+                      <div class="font-hindi text-[#283891] font-bold text-[15.5px] tracking-tight leading-tight">
+                        सीएसआईआर-केन्द्रीय सड़क अनुसंधान संस्थान
+                      </div>
+                      <div class="font-hindi text-[#a63434] font-medium text-[11.5px] mt-0.5">
+                        (वैज्ञानिक एवं औद्योगिक अनुसंधान परिषद्)
+                      </div>
+                      <div class="font-hindi text-[#a63434] font-normal text-[9.5px] mt-0.5">
+                        पी. ओ. सीआरआरआई, मथुरा रोड, नई दिल्ली 110025
+                      </div>
+                      
+                      <div class="text-[#283891] font-bold text-[14.5px] tracking-tight mt-1 leading-tight">
+                        CSIR–Central Road Research Institute
+                      </div>
+                      <div class="text-[#a63434] font-normal text-[11px] mt-0.5">
+                        (Council of Scientific &amp; Industrial Research)
+                      </div>
+                      <div class="text-[#a63434] font-normal text-[11px] mt-0.5">
+                        P.O. CRRI, Delhi-Mathura Road, New Delhi 110 025 (India)
+                      </div>
+                      <div class="text-[11px] mt-0.5 font-normal">
+                        <span class="text-[#2e7d32]">Website :</span> 
+                        <span class="text-[#283891] underline">www.crridom.gov.in</span>
+                      </div>
+                    </div>
+
+                    <!-- Right Logo: Circular Blue CSIR India Emblem -->
+                    <div class="w-[105px] shrink-0 flex justify-end pt-0.5">
+                      <svg class="w-[88px] h-[88px]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Outer Gear Scalloped Ring -->
+                        <circle cx="60" cy="60" r="51" stroke="#1b5699" stroke-width="8" stroke-dasharray="9 6.2"/>
+                        <circle cx="60" cy="60" r="47" fill="#1b5699"/>
+                        <circle cx="60" cy="60" r="32" fill="#ffffff"/>
+                        <circle cx="60" cy="60" r="29" fill="#1b5699"/>
+                        
+                        <!-- Decorative Ring Dots representing circular Hindi/English inscription -->
+                        <circle cx="60" cy="60" r="39.5" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="2.5 3.5" opacity="0.9"/>
+                        
+                        <!-- Inner Lamp of Knowledge / Science Flame -->
+                        <path d="M60 36 C64 43 66 47 60 52 C54 47 56 43 60 36 Z" fill="#ffffff"/>
+                        <path d="M45 55 H75 L69 65 H51 L45 55 Z" fill="#ffffff"/>
+                        <rect x="57.5" y="65" width="5" height="11" fill="#ffffff"/>
+                        <path d="M48 76 H72 L75 80 H45 L48 76 Z" fill="#ffffff"/>
+                        
+                        <!-- Bottom Text Arc "CSIR INDIA" -->
+                        <text x="60" y="102" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="bold" font-family="Arial, sans-serif" letter-spacing="1">CSIR INDIA</text>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Document Main Heading (Times New Roman / Tinos Exact Match) -->
+                  <div class="text-center mt-7 mb-5 font-doc-serif text-[#111111]">
+                    <div class="font-bold italic text-[18.5px] leading-snug">Addendum</div>
+                    <div class="font-bold text-[15.5px] leading-snug">to</div>
+                    <div class="font-bold italic text-[15.5px] mt-1.5 tracking-[0.01em]">
+                      Certificate of Approval for High Security Registration Plate Manufacturer
+                    </div>
+                  </div>
+
+                  <!-- Body Content Paragraphs (Arial / Arimo 13.2px, Line Height 1.44) -->
+                  <div class="font-doc-sans text-[13.2px] leading-[1.44] text-[#1a1a1a] text-justify space-y-4 px-1">
+                    
+                    <!-- Paragraph 1 -->
+                    <p style="text-indent: 36px;">
+                      Consequent to the changes in the Design and Display of STICKER (Third Registration Plate) and Permanent Identification Number of minimum 10 digits to be laser branded into the reflecting sheeting on the left-hand side of the registration plate of HSRP as per Ministry of Road Transport and Highways, Gazette Notification <span id="docNotif1_p1">S.O.6052(E) dated 06.12.2018</span> and <span id="docNotif2_p1">S.O.1018 dated 25.02.2019</span> for HSRP <span id="docCompany_p1">M/S Shimnit Utsch India Private Limited, Mumbai</span>, has accordingly developed the Drawings and samples of the Design and Display of STICKER (Third Registration Plate) and Permanent Identification Number of minimum 10 digits to be laser branded into the reflecting sheeting on the left-hand side of the registration plate for HSRP and has requested CSIR-CRRI vide letter No. <span id="docLetterRef">SUIPL/CRRI/25.02.2019</span> dated <span id="docLetterDate">25.02.2019</span> for its approval.
+                    </p>
+
+                    <!-- Paragraph 2 -->
+                    <p style="text-indent: 36px;">
+                      Based on the assessment and evaluation the Drawings and Prototype Samples of Design and Display of STICKER (Third Registration Plate) and Permanent Identification Number of minimum 10 digits to be laser branded into the reflecting sheeting on the left-hand side of the registration plate for High Security Registration Plates (HSRP) are approved and this addendum is issued to the Certificate of Approval for High Security Registration Plate Manufacturer dated <span id="docOrigDate_p2a">21<sup>st</sup> May, 2002</span> given to the Company <strong id="docCompany_p2" class="font-bold">M/S Shimnit Utsch India Private Limited, Mumbai</strong>, so that it may now manufacture and use the new Design and Display of STICKER (Third Registration Plate) and Permanent Identification Number of minimum 10 digits for High Security Registration Plates (HSRP) as per Ministry of Road Transport and Highways, Gazette Notification <span id="docNotif1_p2">S.O.6052(E) dated 06.12.2018</span> and <span id="docNotif2_p2">S.O.1018 dated 25.02.2019</span> for HSRP. Except for the change in the design and display of STICKER (Third Registration Plate) and Permanent Identification Number as above, all other conditions mentioned in the original certificate of approval of <span id="docOrigDate_p2b">21<sup>st</sup> May, 2002</span> shall remain unchanged.
+                    </p>
+
+                    <!-- Line 3 -->
+                    <p class="pt-0.5 text-left">
+                      This addendum will form part of the Certificate issued by this Institute on <span id="docOrigDate_p3">21<sup>st</sup> May, 2002</span>.
+                    </p>
+
+                    <!-- Line 4 -->
+                    <p class="pt-0.5 text-left">
+                      Issued on <span id="docIssueDate">27<sup>th</sup> day of March, 2019</span> at New Delhi.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- BOTTOM SECTION: Official Handwritten Signatures & Designations -->
+                <div class="flex items-end justify-between px-10 pb-8 pt-6 font-doc-sans">
+                  
+                  <!-- Left Signatory Block (Subhash Chand - HOD TES) -->
+                  <div class="flex flex-col items-start text-left min-w-[180px]">
+                    <div class="h-[58px] flex items-end justify-start relative mb-1">
+                      <!-- Default Blue Ink Handwritten Vector Signature (#2b4c9b) -->
+                      <div id="sig1SvgContainer" class="flex items-end">
+                        <svg class="w-[115px] h-[48px]" viewBox="0 0 180 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M18 46 C12 38, 22 20, 38 22 C48 23, 44 42, 32 45 C22 47, 15 39, 26 33 C42 25, 62 22, 68 38 C71 45, 58 46, 56 38 C54 30, 68 28, 76 36 C82 42, 92 26, 98 16 C100 12, 95 44, 96 48 C98 52, 110 34, 122 34 C132 34, 134 42, 146 36 C154 32, 162 28, 168 32" 
+                            stroke="#2b4c9b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M108 14 C106 32, 104 52, 103 62" stroke="#2b4c9b" stroke-width="2.1" stroke-linecap="round"/>
+                          <path d="M86 30 C104 28, 128 25, 146 24" stroke="#2b4c9b" stroke-width="1.9" stroke-linecap="round"/>
+                        </svg>
+                        <span id="docSig1Date" class="text-[#2b4c9b] font-semibold text-[12px] -ml-5 mb-0.5 tracking-tight" style="font-family: 'Comic Sans MS', cursive, sans-serif; transform: rotate(-4deg);">27/03/2019</span>
+                      </div>
+                      <!-- Custom Uploaded Signature Image (Hidden by default) -->
+                      <img id="sig1CustomImg" src="" alt="Signatory 1 Signature" class="hidden max-h-[54px] max-w-[160px] object-contain" />
+                    </div>
+                    <div id="docSig1Name" class="text-[13.5px] font-normal text-[#1a1a1a] leading-tight">Subhash Chand</div>
+                    <div id="docSig1Desig" class="text-[13.5px] font-normal text-[#1a1a1a] mt-1 pl-3 leading-tight">HOD (TES)</div>
+                  </div>
+
+                  <!-- Right Signatory Block (Prof. Satish Chandra - Director) -->
+                  <div class="flex flex-col items-center text-center min-w-[200px]">
+                    <div class="h-[58px] flex items-end justify-center relative mb-1">
+                      <!-- Default Blue-Teal Ink Handwritten Vector Signature (#386fa4) -->
+                      <div id="sig2SvgContainer" class="flex items-end">
+                        <svg class="w-[140px] h-[44px]" viewBox="0 0 220 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M22 44 C12 44, 10 30, 24 28 C36 26, 40 40, 28 43 C20 45, 36 38, 48 36 C56 35, 64 24, 68 18 C70 15, 64 38, 70 40 C76 42, 84 32, 92 34 C98 36, 102 41, 110 35 C116 31, 122 39, 130 35 C138 31, 144 38, 154 34 C162 31, 168 26, 174 32 C178 36, 186 35, 198 32" 
+                            stroke="#386fa4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M164 22 C166 28, 166 36, 166 42" stroke="#386fa4" stroke-width="1.9" stroke-linecap="round"/>
+                        </svg>
+                        <span id="docSig2Date" class="text-[#386fa4] font-semibold text-[12.5px] -ml-2 mb-0.5 tracking-tight" style="font-family: 'Comic Sans MS', cursive, sans-serif; transform: rotate(-3deg);">27/03/19</span>
+                      </div>
+                      <!-- Custom Uploaded Signature Image (Hidden by default) -->
+                      <img id="sig2CustomImg" src="" alt="Signatory 2 Signature" class="hidden max-h-[54px] max-w-[170px] object-contain" />
+                    </div>
+                    <div id="docSig2Name" class="text-[13.5px] font-normal text-[#1a1a1a] leading-tight">Prof. Satish Chandra</div>
+                    <div id="docSig2Desig" class="text-[13.5px] font-normal text-[#1a1a1a] mt-1 leading-tight">Director</div>
+                  </div>
+
+                </div>
+
+              </div>
             </div>
+          </div>
+          <!-- =================================================================== -->
+          <!-- END OF A4 DOCUMENT SHEET                                            -->
+          <!-- =================================================================== -->
+
         </div>
-
-        <div class="card">
-            <div class="card-content">
-                <span class="tag">Digital Security</span>
-                <h3>Protect Your Personal Information Online</h3>
-                <p>
-                    Understand basic online privacy practices
-                    and ways to protect your information.
-                </p>
-                <a href="#privacy-tips" class="read-more">Read Article →</a>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-content">
-                <span class="tag">Smart Shopping</span>
-                <h3>Things to Check Before Buying Online</h3>
-                <p>
-                    Explore important checks that can help
-                    you make better purchasing decisions.
-                </p>
-                <a href="#buying-guide" class="read-more">Read Article →</a>
-            </div>
-        </div>
-
-    </div>
-</main>
-</section>
-
-<!-- ABOUT US -->
-<section class="page" id="about">
-<div class="page-header">
-    <h1>About Us</h1>
-    <p>Learn more about OpelNexa.</p>
-</div>
-
-<div class="content-box">
-
-    <h2>Who We Are</h2>
-    <p>
-        OpelNexa is an independent informational website
-        created to make everyday knowledge accessible and
-        easy to understand. We publish educational articles,
-        helpful guides and practical information on topics
-        relevant to modern consumers.
-    </p>
-
-    <h2>Our Mission</h2>
-    <p>
-        Our mission is to provide clear, useful and accessible
-        information that helps readers make informed decisions.
-        We believe that reliable information should be presented
-        in a simple and understandable way.
-    </p>
-
-    <h2>What We Cover</h2>
-    <ul>
-        <li>Online shopping and consumer awareness.</li>
-        <li>Digital safety and online privacy.</li>
-        <li>Practical shopping tips and buying guides.</li>
-        <li>Everyday informational resources.</li>
-    </ul>
-
-    <h2>Our Editorial Approach</h2>
-    <p>
-        We aim to create original, reader-friendly and informative
-        content. We encourage readers to verify important details
-        through official sources before making significant decisions.
-    </p>
-
-    <h2>Our Commitment</h2>
-    <p>
-        OpelNexa aims to make useful information accessible
-        to readers through clear language, organised content
-        and practical educational resources.
-    </p>
-
-</div>
-</section>
-
-<!-- BLOG -->
-<section class="page" id="blog">
-<div class="page-header">
-    <h1>Our Blog</h1>
-    <p>Explore articles, guides and everyday tips.</p>
-</div>
-
-<main class="container">
-<div class="cards">
-
-    <div class="card">
-        <div class="card-content">
-            <span class="tag">Online Safety</span>
-            <h3>How to Shop Online Safely</h3>
-            <p>A beginner-friendly guide to safer online shopping.</p>
-            <a href="#shopping-safety" class="read-more">Read More →</a>
-        </div>
-    </div>
-
-    <div class="card">
-        <div class="card-content">
-            <span class="tag">Privacy</span>
-            <h3>Protecting Your Personal Information</h3>
-            <p>Practical ways to improve your digital privacy.</p>
-            <a href="#privacy-tips" class="read-more">Read More →</a>
-        </div>
-    </div>
-
-    <div class="card">
-        <div class="card-content">
-            <span class="tag">Buying Guide</span>
-            <h3>Things to Check Before Buying Online</h3>
-            <p>Important things to consider before ordering.</p>
-            <a href="#buying-guide" class="read-more">Read More →</a>
-        </div>
-    </div>
-
-</div>
-</main>
-</section>
-
-<!-- SHOPPING SAFETY ARTICLE -->
-<section class="page" id="shopping-safety">
-<div class="page-header">
-    <h1>How to Shop Online Safely</h1>
-    <p>A practical guide to safer and smarter shopping.</p>
-</div>
-
-<article class="content-box">
-<div class="article-meta">Category: Online Safety | OpelNexa Guide</div>
-
-<p>
-Online shopping has become a convenient way to purchase
-clothing, electronics, groceries and many other products.
-It allows consumers to compare options and shop from home.
-However, understanding online safety is essential before
-making purchases.
-</p>
-
-<h2>1. Choose Trusted Shopping Websites</h2>
-<p>
-Purchase products through established shopping platforms
-and verify the website address before entering personal
-information. Look for clear business details, customer
-support information and transparent policies.
-</p>
-
-<h2>2. Check Product Information</h2>
-<p>
-Read product descriptions carefully. Check specifications,
-sizes, photographs, seller details and customer reviews
-before placing an order.
-</p>
-
-<h2>3. Compare Prices</h2>
-<p>
-Compare prices between different platforms. Be cautious
-when an unfamiliar website offers prices that appear
-unusually low compared with other sellers.
-</p>
-
-<h2>4. Use Secure Payment Methods</h2>
-<ul>
-<li>Use recognised payment methods.</li>
-<li>Check the payment amount before confirming.</li>
-<li>Never share your OTP, UPI PIN or banking password.</li>
-<li>Avoid suspicious payment links.</li>
-<li>Save payment confirmations and receipts.</li>
-</ul>
-
-<h2>5. Understand Return and Refund Policies</h2>
-<p>
-Review cancellation, replacement, refund and return
-conditions before ordering. Check the applicable time
-limits and any additional charges.
-</p>
-
-<h2>6. Protect Your Personal Information</h2>
-<p>
-Use strong passwords and avoid sharing unnecessary
-personal details. Keep your devices and browsers updated.
-Enable additional account security where available.
-</p>
-
-<h2>7. Recognise Shopping Scams</h2>
-<p>
-Be careful with unexpected discount offers, fake shopping
-websites, suspicious messages and requests for urgent
-payments. Verify offers through official sources.
-</p>
-
-<h2>8. Track Your Orders</h2>
-<p>
-Save your order number and receipt. Check delivery updates
-through the official shopping platform and contact the
-seller through verified support channels if a problem occurs.
-</p>
-
-<div class="notice">
-Remember: A secure website connection does not automatically
-mean that the seller or website is trustworthy. Always
-verify the website and seller independently.
-</div>
-
-<h2>Conclusion</h2>
-<p>
-Online shopping can be convenient when approached carefully.
-Checking sellers, understanding product information,
-protecting payment details and reviewing store policies
-can help reduce common shopping risks.
-</p>
-
-</article>
-</section>
-
-<!-- PRIVACY TIPS ARTICLE -->
-<section class="page" id="privacy-tips">
-<div class="page-header">
-    <h1>Protect Your Personal Information Online</h1>
-    <p>Simple practices for better digital privacy.</p>
-</div>
-
-<article class="content-box">
-
-<h2>Why Online Privacy Matters</h2>
-<p>
-Personal information is shared across many digital services.
-Taking basic precautions can help reduce the risk of
-unauthorised access and misuse.
-</p>
-
-<h2>Use Strong Passwords</h2>
-<p>
-Create unique passwords for different accounts.
-A password manager can help you manage them securely.
-</p>
-
-<h2>Enable Two-Factor Authentication</h2>
-<p>
-Where available, enable two-factor authentication to add
-another layer of account protection.
-</p>
-
-<h2>Be Careful With Links</h2>
-<p>
-Avoid opening unexpected links or attachments.
-Verify the sender before providing sensitive information.
-</p>
-
-<h2>Review App Permissions</h2>
-<p>
-Regularly review the permissions granted to applications
-and disable access that is not necessary.
-</p>
-
-</article>
-</section>
-
-<!-- BUYING GUIDE -->
-<section class="page" id="buying-guide">
-<div class="page-header">
-    <h1>Things to Check Before Buying Online</h1>
-    <p>Make informed purchasing decisions.</p>
-</div>
-
-<article class="content-box">
-
-<h2>Research the Product</h2>
-<p>
-Understand the features, specifications and intended use
-of the product before purchasing it.
-</p>
-
-<h2>Check the Seller</h2>
-<p>
-Review seller information, ratings and customer feedback.
-Look for consistent and credible reviews.
-</p>
-
-<h2>Understand the Total Cost</h2>
-<p>
-Check delivery fees, taxes and other charges before
-completing your order.
-</p>
-
-<h2>Review Delivery Information</h2>
-<p>
-Check estimated delivery dates, shipping conditions
-and available tracking options.
-</p>
-
-<h2>Read the Store Policies</h2>
-<p>
-Understand return, refund, cancellation and warranty
-conditions before purchasing.
-</p>
-
-</article>
-</section>
-
-<!-- CONTACT US -->
-<section class="page" id="contact">
-<div class="page-header">
-    <h1>Contact Us</h1>
-    <p>We welcome your questions, suggestions and feedback.</p>
-</div>
-
-<div class="content-box">
-
-<h2>Get in Touch</h2>
-<p>
-If you have questions about OpelNexa or our published
-content, you can contact us through our official email.
-</p>
-
-<div class="notice">
-<strong>Email:</strong> hello@opelnexa.com
-<br>
-Replace this example address with your actual email address.
-</div>
-
-<h2>Send Us a Message</h2>
-
-<form id="contactForm">
-
-<div class="form-group">
-<label for="name">Your Name</label>
-<input id="name" type="text" placeholder="Enter your name" required>
-</div>
-
-<div class="form-group">
-<label for="email">Email Address</label>
-<input id="email" type="email" placeholder="Enter your email" required>
-</div>
-
-<div class="form-group">
-<label for="subject">Subject</label>
-<input id="subject" type="text" placeholder="Enter subject" required>
-</div>
-
-<div class="form-group">
-<label for="message">Your Message</label>
-<textarea id="message" placeholder="Write your message..." required></textarea>
-</div>
-
-<button class="submit-btn" type="submit">Send Message</button>
-</form>
-
-<p style="font-size:13px;margin-top:15px">
-The contact form is a demonstration and requires an
-email or form-service integration before publishing.
-</p>
-
-</div>
-</section>
-
-<!-- PRIVACY POLICY -->
-<section class="page" id="privacy">
-<div class="page-header">
-    <h1>Privacy Policy</h1>
-    <p>Information about privacy and data handling.</p>
-</div>
-
-<article class="content-box">
-
-<p><strong>Last Updated:</strong> December 1, 2026</p>
-
-<h2>1. Introduction</h2>
-<p>
-Welcome to OpelNexa. We respect visitor privacy and aim
-to handle personal information responsibly. This policy
-explains how information may be collected, used and
-protected when you visit our website.
-</p>
-
-<h2>2. Information We May Collect</h2>
-<p>
-Depending on the features you use, information may include
-your name, email address and message when you contact us.
-Technical information such as browser type, device information
-and website usage data may also be processed by hosting
-providers or enabled services.
-</p>
-
-<h2>3. How Information May Be Used</h2>
-<ul>
-<li>To respond to enquiries and messages.</li>
-<li>To maintain and improve website functionality.</li>
-<li>To understand general website usage.</li>
-<li>To protect the website against misuse and security threats.</li>
-</ul>
-
-<h2>4. Cookies and Third-Party Services</h2>
-<p>
-Our website may use cookies or similar technologies if
-analytics, advertising or other third-party services are
-enabled. Such services may process information according
-to their own privacy policies.
-</p>
-
-<h2>5. Information Sharing</h2>
-<p>
-Information may be shared with service providers when
-necessary to operate the website, comply with applicable
-legal obligations or protect legitimate interests.
-Actual practices depend on the services configured.
-</p>
-
-<h2>6. Data Security</h2>
-<p>
-Reasonable measures should be used to protect information.
-However, no method of internet transmission or electronic
-storage can be guaranteed to be completely secure.
-</p>
-
-<h2>7. Your Choices</h2>
-<p>
-You may contact us to ask about personal information
-submitted through our website or request appropriate
-action, subject to applicable laws.
-</p>
-
-<h2>8. Policy Updates</h2>
-<p>
-This policy may be updated when website features,
-services or legal requirements change.
-</p>
-
-<h2>9. Contact</h2>
-<p>
-For privacy-related questions, contact:
-hello@opelnexa.com
-</p>
-
-</article>
-</section>
-
-<!-- TERMS AND CONDITIONS -->
-<section class="page" id="terms">
-<div class="page-header">
-    <h1>Terms & Conditions</h1>
-    <p>Terms governing the use of OpelNexa.</p>
-</div>
-
-<article class="content-box">
-
-<h2>1. Acceptance of Terms</h2>
-<p>
-By accessing OpelNexa, you agree to use this website
-in accordance with these terms and applicable laws.
-</p>
-
-<h2>2. Website Content</h2>
-<p>
-Articles and information are provided for general
-educational and informational purposes. We aim for
-accuracy but do not guarantee that every detail is
-complete, current or suitable for every situation.
-</p>
-
-<h2>3. Acceptable Use</h2>
-<p>
-Visitors must not misuse the website, attempt
-unauthorised access, disrupt its operation or use
-its content for unlawful purposes.
-</p>
-
-<h2>4. Intellectual Property</h2>
-<p>
-Unless otherwise stated, original website content,
-branding and design elements are protected by
-applicable intellectual property laws.
-</p>
-
-<h2>5. External Links</h2>
-<p>
-Our website may contain links to external websites.
-We do not control their content, availability or
-privacy practices.
-</p>
-
-<h2>6. Changes to These Terms</h2>
-<p>
-We may update these terms when necessary.
-Continued use of the website after changes are
-published is subject to the updated terms.
-</p>
-
-<h2>7. Contact</h2>
-<p>
-Questions about these terms can be sent to
-hello@opelnexa.com.
-</p>
-
-</article>
-</section>
-
-<!-- DISCLAIMER -->
-<section class="page" id="disclaimer">
-<div class="page-header">
-    <h1>Disclaimer</h1>
-    <p>Important information about our website content.</p>
-</div>
-
-<article class="content-box">
-
-<h2>General Information</h2>
-<p>
-All information published on OpelNexa is intended for
-general informational and educational purposes only.
-It should not be considered professional, legal,
-financial or technical advice.
-</p>
-
-<h2>Accuracy of Information</h2>
-<p>
-We make reasonable efforts to provide useful information.
-However, we do not guarantee that all content is
-complete, accurate or up to date.
-</p>
-
-<h2>External Websites</h2>
-<p>
-References and links to third-party websites are provided
-for convenience. We are not responsible for their content,
-products, services or policies.
-</p>
-
-<h2>Personal Decisions</h2>
-<p>
-Readers are responsible for independently verifying
-information and making decisions appropriate to their
-own circumstances.
-</p>
-
-<h2>Contact</h2>
-<p>
-For questions about this disclaimer, contact
-hello@opelnexa.com.
-</p>
-
-</article>
-</section>
-
-<!-- COOKIE POLICY -->
-<section class="page" id="cookies">
-<div class="page-header">
-    <h1>Cookie Policy</h1>
-    <p>Information about cookies and similar technologies.</p>
-</div>
-
-<article class="content-box">
-
-<h2>What Are Cookies?</h2>
-<p>
-Cookies are small text files stored on a visitor's
-device by websites. They may help websites remember
-preferences and understand usage.
-</p>
-
-<h2>How Cookies May Be Used</h2>
-<p>
-Depending on the tools enabled, cookies may be used
-for essential website functionality, analytics,
-performance measurement or advertising.
-</p>
-
-<h2>Third-Party Cookies</h2>
-<p>
-Third-party services integrated into OpelNexa may
-place their own cookies according to their
-respective policies.
-</p>
-
-<h2>Managing Cookies</h2>
-<p>
-Most browsers allow visitors to manage or delete
-cookies through their settings. Disabling certain
-cookies may affect some website features.
-</p>
-
-<h2>Policy Changes</h2>
-<p>
-This policy may be updated when website functionality
-or services change.
-</p>
-
-</article>
-</section>
-
-<!-- FOOTER -->
-<footer>
-
-<div class="footer-inner">
-
-    <div>
-        <h3>OpelNexa.</h3>
-        <p>
-            OpelNexa is an independent informational platform
-            sharing practical guides, online safety tips and
-            helpful everyday information.
-        </p>
-        <p style="margin-top:12px">
-            Smart Insights for Everyday Living.
-        </p>
-    </div>
-
-    <div>
-        <h3>Quick Links</h3>
-        <a href="#home">Home</a>
-        <a href="#about">About Us</a>
-        <a href="#blog">Our Blog</a>
-        <a href="#contact">Contact Us</a>
-    </div>
-
-    <div>
-        <h3>Legal Information</h3>
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#terms">Terms & Conditions</a>
-        <a href="#disclaimer">Disclaimer</a>
-        <a href="#cookies">Cookie Policy</a>
-    </div>
-
-</div>
-
-<div class="copyright">
-    © 2026 OpelNexa. All Rights Reserved.
-</div>
-
-</footer>
-
-<script>
-function toggleMenu() {
-    document.getElementById("navLinks").classList.toggle("open");
-}
-
-function showPage() {
-    let page = location.hash.replace("#", "") || "home";
-
-    const pages = document.querySelectorAll(".page");
-    const target = document.getElementById(page);
-
-    pages.forEach(item => item.classList.remove("active"));
-
-    if (target && target.classList.contains("page")) {
-        target.classList.add("active");
-    } else {
-        document.getElementById("home").classList.add("active");
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Default Values Configuration
+    const DEFAULTS = {
+      company: "M/S Shimnit Utsch India Private Limited, Mumbai",
+      notif1: "S.O.6052(E) dated 06.12.2018",
+      notif2: "S.O.1018 dated 25.02.2019",
+      letterRef: "SUIPL/CRRI/25.02.2019",
+      letterDate: "25.02.2019",
+      origDate: "21st May, 2002",
+      issueDate: "27th day of March, 2019",
+      sig1Name: "Subhash Chand",
+      sig1Desig: "HOD (TES)",
+      sig1Date: "27/03/2019",
+      sig2Name: "Prof. Satish Chandra",
+      sig2Desig: "Director",
+      sig2Date: "27/03/19"
+    };
+
+    let currentZoom = 1.0;
+
+    // Helper: Safely escape HTML and convert ordinal suffixes (1st, 2nd, 3rd, 21st, 27th) into crisp <sup> tags
+    function formatOrdinalHTML(text) {
+      const escaped = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return escaped.replace(/\b(\d+)(st|nd|rd|th)\b/gi, '$1<sup>$2</sup>');
     }
 
-    document.getElementById("navLinks").classList.remove("open");
-    window.scrollTo(0, 0);
-}
+    // Update Live Document Preview from Form Inputs
+    function updateDocument() {
+      const company = document.getElementById('inputCompany').value;
+      const notif1 = document.getElementById('inputNotif1').value;
+      const notif2 = document.getElementById('inputNotif2').value;
+      const letterRef = document.getElementById('inputLetterRef').value;
+      const letterDate = document.getElementById('inputLetterDate').value;
+      const origDate = document.getElementById('inputOrigDate').value;
+      const issueDate = document.getElementById('inputIssueDate').value;
 
-window.addEventListener("hashchange", showPage);
-window.addEventListener("DOMContentLoaded", showPage);
+      const sig1Name = document.getElementById('inputSig1Name').value;
+      const sig1Desig = document.getElementById('inputSig1Desig').value;
+      const sig1Date = document.getElementById('inputSig1Date').value;
 
-// Contact form demonstration.
-// Configure a real form service before publishing.
-document.getElementById("contactForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-    alert("The contact form is not connected yet. Please configure an email or form service before publishing.");
-});
-</script>
+      const sig2Name = document.getElementById('inputSig2Name').value;
+      const sig2Desig = document.getElementById('inputSig2Desig').value;
+      const sig2Date = document.getElementById('inputSig2Date').value;
 
+      // Update Paragraph 1
+      document.getElementById('docNotif1_p1').textContent = notif1;
+      document.getElementById('docNotif2_p1').textContent = notif2;
+      document.getElementById('docCompany_p1').textContent = company;
+      document.getElementById('docLetterRef').textContent = letterRef;
+      document.getElementById('docLetterDate').textContent = letterDate;
+
+      // Update Paragraph 2
+      document.getElementById('docOrigDate_p2a').innerHTML = formatOrdinalHTML(origDate);
+      document.getElementById('docCompany_p2').textContent = company;
+      document.getElementById('docNotif1_p2').textContent = notif1;
+      document.getElementById('docNotif2_p2').textContent = notif2;
+      document.getElementById('docOrigDate_p2b').innerHTML = formatOrdinalHTML(origDate);
+
+      // Update Lines 3 & 4
+      document.getElementById('docOrigDate_p3').innerHTML = formatOrdinalHTML(origDate);
+      document.getElementById('docIssueDate').innerHTML = formatOrdinalHTML(issueDate);
+
+      // Update Signatory 1
+      document.getElementById('docSig1Name').textContent = sig1Name;
+      document.getElementById('docSig1Desig').textContent = sig1Desig;
+      document.getElementById('docSig1Date').textContent = sig1Date;
+
+      // Update Signatory 2
+      document.getElementById('docSig2Name').textContent = sig2Name;
+      document.getElementById('docSig2Desig').textContent = sig2Desig;
+      document.getElementById('docSig2Date').textContent = sig2Date;
+    }
+
+    // Attach real-time input listeners safely
+    const inputIds = [
+      'inputCompany', 'inputNotif1', 'inputNotif2', 'inputLetterRef', 'inputLetterDate',
+      'inputOrigDate', 'inputIssueDate',
+      'inputSig1Name', 'inputSig1Desig', 'inputSig1Date',
+      'inputSig2Name', 'inputSig2Desig', 'inputSig2Date'
+    ];
+    inputIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', updateDocument);
+      }
+    });
+
+    // Handle Custom Signature PNG/JPG Upload
+    function handleSigUpload(event, sigNum) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgEl = document.getElementById(`sig${sigNum}CustomImg`);
+        const svgEl = document.getElementById(`sig${sigNum}SvgContainer`);
+        const resetBtn = document.getElementById(`resetSig${sigNum}Btn`);
+
+        imgEl.src = e.target.result;
+        imgEl.classList.remove('hidden');
+        svgEl.classList.add('hidden');
+        resetBtn.classList.remove('hidden');
+
+        showToast(`Signatory ${sigNum} signature updated!`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Revert back to Crisp Vector SVG Signature
+    function clearCustomSig(sigNum) {
+      const imgEl = document.getElementById(`sig${sigNum}CustomImg`);
+      const svgEl = document.getElementById(`sig${sigNum}SvgContainer`);
+      const resetBtn = document.getElementById(`resetSig${sigNum}Btn`);
+      const fileInput = document.getElementById(`uploadSig${sigNum}`);
+
+      imgEl.src = "";
+      imgEl.classList.add('hidden');
+      svgEl.classList.remove('hidden');
+      resetBtn.classList.add('hidden');
+      fileInput.value = "";
+    }
+
+    // Reset all fields to Default Original Values
+    function resetDefaults() {
+      document.getElementById('inputCompany').value = DEFAULTS.company;
+      document.getElementById('inputNotif1').value = DEFAULTS.notif1;
+      document.getElementById('inputNotif2').value = DEFAULTS.notif2;
+      document.getElementById('inputLetterRef').value = DEFAULTS.letterRef;
+      document.getElementById('inputLetterDate').value = DEFAULTS.letterDate;
+      document.getElementById('inputOrigDate').value = DEFAULTS.origDate;
+      document.getElementById('inputIssueDate').value = DEFAULTS.issueDate;
+
+      document.getElementById('inputSig1Name').value = DEFAULTS.sig1Name;
+      document.getElementById('inputSig1Desig').value = DEFAULTS.sig1Desig;
+      document.getElementById('inputSig1Date').value = DEFAULTS.sig1Date;
+
+      document.getElementById('inputSig2Name').value = DEFAULTS.sig2Name;
+      document.getElementById('inputSig2Desig').value = DEFAULTS.sig2Desig;
+      document.getElementById('inputSig2Date').value = DEFAULTS.sig2Date;
+
+      clearCustomSig(1);
+      clearCustomSig(2);
+      updateDocument();
+      showToast("All fields reset to original defaults.");
+    }
+
+    // Zoom Controls for Preview Workspace
+    function applyZoom(zoom) {
+      currentZoom = Math.min(Math.max(zoom, 0.35), 1.5);
+      const container = document.getElementById('scaleContainer');
+      const outer = document.getElementById('scaleOuter');
+      container.style.transform = `scale(${currentZoom})`;
+      
+      // Adjust outer wrapper height so scrolling works cleanly without extra whitespace
+      const scaledHeight = 1123 * currentZoom;
+      outer.style.height = `${scaledHeight}px`;
+      document.getElementById('zoomLabel').textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    function changeZoom(delta) {
+      applyZoom(currentZoom + delta);
+    }
+
+    function fitToScreen() {
+      const wrapper = document.querySelector('.preview-wrapper');
+      const availableWidth = wrapper.clientWidth - 48; // padding buffer
+      if (availableWidth < 794) {
+        applyZoom(availableWidth / 794);
+      } else {
+        applyZoom(0.92);
+      }
+    }
+
+    // Export Ultra-HD 3x Resolution PNG using html2canvas
+    async function downloadHDImage() {
+      const btn = document.getElementById('downloadPngBtn');
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg><span>Rendering 3x HD...</span>`;
+
+      const container = document.getElementById('scaleContainer');
+      const savedTransform = container.style.transform;
+
+      try {
+        // Ensure web fonts are completely loaded before rendering HD image
+        await document.fonts.ready;
+
+        // Temporarily reset scale to 1.0 so html2canvas captures unclipped full-res A4
+        container.style.transform = 'scale(1)';
+        await new Promise(resolve => setTimeout(resolve, 80));
+
+        const sheet = document.getElementById('documentSheet');
+        const canvas = await html2canvas(sheet, {
+          scale: 3, // 3x scale = ~2382 x 3369 Ultra-HD pixels
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          logging: false
+        });
+
+        const companySlug = document.getElementById('inputCompany').value
+          .replace(/[^a-zA-Z0-9]+/g, '_')
+          .replace(/^_|_$/g, '')
+          .substring(0, 30) || 'HSRP_Addendum';
+
+        const link = document.createElement('a');
+        link.download = `CSIR_CRRI_Addendum_${companySlug}_HD.png`;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+
+        showToast("Ultra-HD PNG (2382×3369 px) downloaded!");
+      } catch (err) {
+        console.error("HD Export Error:", err);
+        showToast("Export failed. Please try Print / Save as PDF.");
+      } finally {
+        container.style.transform = savedTransform;
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    // Smooth Non-Blocking Toast Notification
+    let toastTimeout;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = msg;
+
+      banner.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        banner.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => banner.classList.add('hidden'), 300);
+      }, 3200);
+    }
+
+    // Initialize on load and fit A4 preview cleanly to viewport
+    window.addEventListener('DOMContentLoaded', () => {
+      updateDocument();
+      fitToScreen();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth < 1024) {
+        fitToScreen();
+      }
+    });
+  </script>
 </body>
 </html>
